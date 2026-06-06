@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE DEVOPS CHRONICLE: ONE-MONTH ROADMAP</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap');
+
+        :root {
+            --bg-paper: #f4ecd8; /* Vintage newsprint beige */
+            --ink-dark: #1a1a1a;
+            --ink-muted: #4a4a4a;
+            --border-thick: 4px;
+            --border-thin: 1px;
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            color: var(--ink-dark);
+            font-family: 'Playfair Display', Georgia, serif;
+            margin: 0;
+            padding: 2rem 1rem;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            border: var(--border-thin) solid var(--ink-dark);
+            padding: 1.5rem;
+            background-color: var(--bg-paper);
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.15);
+        }
+
+        /* Newspaper Header Masthead */
+        header {
+            text-align: center;
+            border-bottom: var(--border-thick) double var(--ink-dark);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .edition-info {
+            font-family: 'Special Elite', monospace;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: var(--border-thin) solid var(--ink-dark);
+            padding: 0.25rem 0;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            font-size: 3rem;
+            margin: 0;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            color: var(--ink-muted);
+        }
+
+        /* Progress & Search Widget */
+        .tracker-panel {
+            border-bottom: var(--border-thick) solid var(--ink-dark);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-headline {
+            font-family: 'Special Elite', monospace;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bar-wrapper {
+            border: 2px solid var(--ink-dark);
+            height: 20px;
+            background: transparent;
+            padding: 2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-bar {
+            background-color: var(--ink-dark);
+            width: 0%;
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .search-box {
+            width: 100%;
+            box-sizing: border-box;
+            background: transparent;
+            border: 2px solid var(--ink-dark);
+            font-family: 'Special Elite', monospace;
+            padding: 0.5rem;
+            font-size: 1rem;
+            color: var(--ink-dark);
+        }
+
+        .search-box:focus {
+            outline: none;
+            background: rgba(0,0,0,0.03);
+        }
+
+        /* Newspaper Columns Layout */
+        .week-section {
+            margin-bottom: 3rem;
+        }
+
+        .week-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.75rem;
+            text-align: center;
+            border-top: var(--border-thin) solid var(--ink-dark);
+            border-bottom: var(--border-thin) solid var(--ink-dark);
+            padding: 0.3rem 0;
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+
+        .editorial-quote {
+            font-style: italic;
+            text-align: center;
+            color: var(--ink-muted);
+            margin: 0 auto 1.5rem auto;
+            max-width: 80%;
+            font-size: 1.05rem;
+            line-height: 1.3;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            border-bottom: var(--border-thin) dashed var(--ink-dark);
+            padding-bottom: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            /* Vertical divider between column blocks */
+            .grid > div:first-child {
+                border-right: var(--border-thin) solid var(--ink-dark);
+                padding-right: 1.5rem;
+            }
+        }
+
+        .column h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.25rem;
+            margin-top: 0;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--ink-dark);
+            padding-bottom: 0.25rem;
+            letter-spacing: 1px;
+        }
+
+        /* Checklist Items styled like classified ads / listings */
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin: 0.85rem 0;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .task-item input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            border: 2px solid var(--ink-dark);
+            padding: 7px;
+            cursor: pointer;
+            margin-top: 3px;
+            background: transparent;
+            position: relative;
+        }
+
+        .task-item input[type="checkbox"]:checked {
+            background-color: var(--ink-dark);
+        }
+
+        .task-item input[type="checkbox"]:checked:after {
+            content: '✓';
+            font-size: 12px;
+            position: absolute;
+            top: -3px;
+            left: 1px;
+            color: var(--bg-paper);
+        }
+
+        .task-item.completed span {
+            text-decoration: line-through;
+            color: var(--ink-muted);
+            font-style: italic;
+        }
+
+        code {
+            font-family: 'Special Elite', monospace;
+            background: rgba(0,0,0,0.06);
+            padding: 0 4px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="edition-info">
+            <span>Intern Deployment Edition</span>
+            <span>Est. 2026</span>
+            <span>Vol. I No. 1</span>
+        </div>
+        <h1>The DevOps Chronicle</h1>
+        <p class="subtitle">A Comprehensive, One-Month Technical Blueprint for Systems & Observability Mastery</p>
+    </header>
+
+    <div class="tracker-panel">
+        <div class="progress-headline">
+            <span>ROADMAP COMPLETION INDEX:</span>
+            <span id="progress-text">0% (0/22)</span>
+        </div>
+        <div class="progress-bar-wrapper">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <input type="text" id="search" class="search-box" placeholder="Type to filter articles and field assignments (e.g., DNS, Sentry, Nginx)...">
+    </div>
+
+    <section class="week-section">
+        <h2 class="week-title">Week I: Networking Basics & Core Protocols</h2>
+        <p class="editorial-quote">"An inquiry into how payloads cross digital boundaries, and the modern methodologies required to track them down."</p>
+        <div class="grid">
+            <div class="column">
+                <h3>Theoretical Studies</h3>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>OSI Model Layers 3, 4, & 7 (Network, Transport, Application)</span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>IP Addressing & Subnetting Basics (CIDR Notation /24, /16)</span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Public vs Private IPs & NAT Fundamentals</span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Core Domain Protocols (DNS Resolution, HTTP/HTTPS, SSH)</span></label>
+            </div>
+            <div class="column">
+                <h3>Field Assignments</h3>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Lab 1.1: Map connectivity using <code>ping</code> & <code>traceroute</code></span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Lab 1.1: Debug HTTP headers & handshakes with <code>curl -v</code></span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Lab 1.1: Perform raw DNS queries using <code>dig</code> or <code>nslookup</code></span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Lab 1.2: Host Nginx container & locate listening interfaces using <code>ss -tulpn</code></span></label>
+            </div>
+        </div>
+    </section>
+
+    <section class="week-section">
+        <h2 class="week-title">Week II: Advanced Networking & Security Boundaries</h2>
+        <p class="editorial-quote">"On the structural confinement of application runtimes, topology mapping, and the live inspection of packet streams."</p>
+        <div class="grid">
+            <div class="column">
+                <h3>Theoretical Studies</h3>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Gateways, Static Routing, and Firewalls</span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Layer 4 (TCP-based) vs Layer 7 (Application-based) Load Balancing</span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Virtual Networking (Cloud VPCs, Subnets, and Security Groups/ACLs)</span></label>
+            </div>
+            <div class="column">
+                <h3>Field Assignments</h3>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Lab 2.1: Spin up custom isolated Docker bridge networks</span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Lab 2.1: Implement an Nginx Reverse Proxy in front of a backend app container</span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Lab 2.2: Capture system packets using <code>tcpdump</code> via the command line</span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Lab 2.2: Inspect raw TCP 3-way handshakes (SYN, SYN-ACK, ACK) inside Wireshark</span></label>
+            </div>
+        </div>
+    </section>
+
+    <section class="week-section">
+        <h2 class="week-title">Week III: Centralized Logging Engines</h2>
+        <p class="editorial-quote">"Moving past manual SSH access; a blueprint for gathering discrete runtime logs into an aggregated, modern index."</p>
+        <div class="grid">
+            <div class="column">
+                <h3>Theoretical Studies</h3>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Linux Log Management Architecture (<code>/var/log</code> & Systemd journald)</span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Log Processing Architectures: Shipping ➔ Parsing ➔ Visualization</span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Loki Stack vs ELK Stack paradigms (Indexless vs Full-text indexing)</span></label>
+            </div>
+            <div class="column">
+                <h3>Field Assignments</h3>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Lab 3.1: Run log queries via <code>journalctl -u</code>, <code>tail -f</code>, and <code>grep</code></span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Lab 3.2: Spin up a multi-container environment via Docker Compose (Grafana, Loki, Promtail)</span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Lab 3.2: Write automated LogQL queries targeting Nginx HTTP status error codes (4xx, 5xx)</span></label>
+            </div>
+        </div>
+    </section>
+
+    <section class="week-section">
+        <h2 class="week-title">Week IV: Error Tracking & Real-Time Incident Dispatch</h2>
+        <p class="editorial-quote">"Intercepting application exceptions contextually via Sentry, and constructing live alerting pipelines directly into Slack channels."</p>
+        <div class="grid">
+            <div class="column">
+                <h3>Theoretical Studies</h3>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Error Tracking vs Standard Telemetry (Stack traces vs raw metrics)</span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Sentry Architecture (DSN keys, SDK event captures, and Issue Grouping)</span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>ChatOps & Alert Fatigue (Designing actionable notification workflows)</span></label>
+            </div>
+            <div class="column">
+                <h3>Field Assignments</h3>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Lab 4.1: Integrate Sentry SDK into a local application (Python/Node) and explicitly trigger an unhandled runtime exception</span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Lab 4.1: Analyze a captured exception trace in Sentry to identify the breaking line of code and environment variables</span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Lab 4.2: Configure a custom Slack Webhook/App integration for system notifications</span></label>
+                <label class="task-item"><input type="checkbox" class="task-cb"><span>Lab 4.2: Construct an Alert Rule in Sentry to automatically dispatch critical bug alerts into a specific Slack channel</span></label>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const checkboxes = document.querySelectorAll('.task-cb');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const searchInput = document.getElementById('search');
+
+        // Assign unique IDs to tasks to persist them to localStorage
+        checkboxes.forEach((cb, index) => {
+            const id = 'devops-paper-task-' + index;
+            cb.setAttribute('id', id);
+
+            // Load previous state
+            const isChecked = localStorage.getItem(id) === 'true';
+            cb.checked = isChecked;
+            if (isChecked) {
+                cb.closest('.task-item').classList.add('completed');
+            }
+
+            // Listen for changes
+            cb.addEventListener('change', (e) => {
+                const parent = e.target.closest('.task-item');
+                if (e.target.checked) {
+                    parent.classList.add('completed');
+                } else {
+                    parent.classList.remove('completed');
+                }
+                localStorage.setItem(id, e.target.checked);
+                updateProgress();
+            });
+        });
+
+        // Calculate and display progress bar metrics
+        function updateProgress() {
+            const total = checkboxes.length;
+            const checkedCount = document.querySelectorAll('.task-cb:checked').length;
+            const percentage = total === 0 ? 0 : Math.round((checkedCount / total) * 100);
+
+            progressBar.style.width = percentage + '%';
+            progressText.textContent = `${percentage}% (${checkedCount}/${total})`;
+        }
+
+        // Live filtering logic
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+
+            document.querySelectorAll('.task-item').forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // Initialize progress bar values
+        updateProgress();
+    });
+</script>
+</body>
+</html>
